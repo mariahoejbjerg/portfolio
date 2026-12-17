@@ -312,12 +312,12 @@ a { color: inherit; text-decoration: none; }
 .contact-page-phone img { position: absolute; width: 100%; height: 187.73%; top: -87.66%; left: 0; }
 .contact-call { position: absolute; left: 9.93%; top: 247px; width: 33.13%; height: 486px; color: #091035; font-size: clamp(24px, 2.78vw, 40px); }
 .contact-call p { position: absolute; margin: 0; white-space: nowrap; }
-.contact-call-label { left: 51.6%; top: calc(18% + 10px); transform: rotate(44.61deg); }
+.contact-call-label { left: 51.6%; top: calc(18% + 35px); transform: rotate(44.61deg) translateX(-26px); }
 .contact-call-number { position: absolute; left: 32%; top: 38%; transform: rotate(19.56deg); }
 .contact-call-signoff { left: 14.3%; top: 63%; transform: rotate(-1.53deg); }
 .contact-ray { position: absolute; display: block; }
 .contact-ray img { display: block; width: 100%; height: auto; }
-.contact-ray-one { left: 77%; top: 48%; width: 21.64%; transform: rotate(44.22deg); }
+.contact-ray-one { left: calc(77% + 6px); top: 48%; width: 21.64%; transform: rotate(44.22deg); }
 .contact-ray-two { left: 76%; top: 56%; width: 20.07%; transform: rotate(21.48deg); }
 .contact-ray-three { left: 71%; top: 67%; width: 23.06%; }
 .contact-email { position: absolute; top: 320px; left: 56.46%; color: #000; }
