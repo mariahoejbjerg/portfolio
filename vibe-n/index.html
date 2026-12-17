@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf4df">
+    <title>Ud i byen. Ind i fællesskabet.</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="mobile-app">
+      <main id="app" aria-live="polite">
+        <section class="screen is-active" data-screen="home" aria-labelledby="home-title">
+          <header class="screen-header">
+            <button class="back-button" type="button" data-back>← Tilbage</button>
+            <img class="screen-logo logo-home" src="assets/home-logo.png" alt="Nykøbing F. ung kultur">
+          </header>
+          <div class="screen-content home-content">
+            <h1 id="home-title" class="display-title">Ud i byen.<br>Ind i fællesskabet.</h1>
+            <div class="hero-media home-hero">
+              <img src="assets/home-hero.png" alt="Stemning fra en koncert med mennesker i fællesskab">
+              <span class="media-label">＋ JERES STEMNINGSBILLEDE</span>
+            </div>
+            <p class="intro-line">Fire steder. Din næste oplevelse.</p>
+            <div class="home-cards">
+              <a class="place-card" href="#gas" data-view-link="gas">
+                <strong>GAS →</strong>
+                <span>Wakeboarding på havnen</span>
+              </a>
+              <a class="place-card" href="#kultur" data-view-link="kultur">
+                <strong>Kulturfabrikken →</strong>
+                <span>Musik, kunst og kreative fællesskaber</span>
+              </a>
+              <a class="place-card" href="#festuge" data-view-link="festuge">
+                <strong>Den lille fede festuge→</strong>
+                <span>Den Lille Fede Festuge · 2026 afholdt</span>
+              </a>
+              <a class="place-card" href="#hallen" data-view-link="hallen">
+                <strong>Markedshallen →</strong>
+                <span>Værksteder, kunst og fællesskab</span>
+              </a>
+            </div>
+            <p class="footnote">Find aktiviteter og kontaktoplysninger på de enkelte sider.</p>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="gas" aria-labelledby="gas-title" hidden>
+          <header class="screen-header">
+            <button class="back-button" type="button" data-back>← Tilbage</button>
+            <img class="screen-logo logo-gas" src="assets/gas-logo.png" alt="Guldborgsund Aqua Sport">
+          </header>
+          <div class="screen-content detail-content">
+            <h1 id="gas-title" class="display-title compact-title">GAS</h1>
+            <nav class="quick-links" aria-label="Genveje på GAS-siden">
+              <a href="#gas-booking" data-scroll-target>Book tid ↓</a>
+              <a href="#gas-events" data-scroll-target>Events ↓</a>
+              <a href="#gas-contact" data-scroll-target>Find os ↓</a>
+            </nav>
+            <div class="hero-media detail-hero">
+              <img src="assets/gas-hero.png" alt="Wakeboarder på vandet ved Nykøbing Falster">
+              <span class="media-label">＋ INDSÆT JERES BILLEDE</span>
+            </div>
+            <article class="info-card introduction-card">
+              <h2>Guldborgsund Aqua Sport</h2>
+              <p>Prøv wakeboarding på havnen i Nykøbing Falster. GAS kombinerer fart på vandet med fællesskab og hjælper både begyndere og øvede i gang.</p>
+              <h3>DET KAN DU PRØVE</h3>
+              <p>Wakeboarding med kabeltræk.<br>Udstyr og instruktion er inkluderet.</p>
+              <h3>FØR DU TAGER AFSTED</h3>
+              <p>Fejøgade 2, 4800 Nykøbing F.<br>Kontakt GAS for aktuelle tider og priser.</p>
+            </article>
+            <figure class="media-strip">
+              <img src="assets/gas-activity.png" alt="Wakeboardudstyr ved vandet">
+              <figcaption>＋ AKTIVITET I FOKUS</figcaption>
+            </figure>
+            <article id="gas-booking" class="info-card" data-section>
+              <h2>Booking</h2>
+              <p>Kontakt GAS for booking, priser og aktuelle åbningstider.</p>
+              <p>Telefon: 53 64 36 92<br>E-mail: gas@guldborgsundaquasport.dk</p>
+              <p>Aktuelle åbningstider er ikke bekræftet.</p>
+            </article>
+            <article id="gas-events" class="info-card" data-section>
+              <h2>Events</h2>
+              <p>Følg GAS’ hjemmeside for aktuelle aktiviteter og arrangementer. Kontakt foreningen, hvis du vil høre om mulighederne for et besøg.</p>
+            </article>
+            <article id="gas-contact" class="info-card" data-section>
+              <h2>Kontakt</h2>
+              <p>Guldborgsund Aqua Sport<br>Fejøgade 2<br>4800 Nykøbing F.</p>
+              <p>Telefon: 53 64 36 92<br>E-mail: gas@guldborgsundaquasport.dk</p>
+              <p>Hjemmeside:<br>guldborgsundaquasport.dk</p>
+            </article>
+            <div class="cta-stack">
+              <a class="dark-cta" href="mailto:gas@guldborgsundaquasport.dk?subject=Bookingforespørgsel">Spørg om en tid ↗</a>
+              <a class="dark-cta" href="https://www.guldborgsundaquasport.dk/" target="_blank" rel="noreferrer">Besøg GAS’ hjemmeside ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="kultur" aria-labelledby="kultur-title" hidden>
+          <header class="screen-header">
+            <button class="back-button" type="button" data-back>← Tilbage</button>
+            <img class="screen-logo logo-kultur" src="assets/kultur-logo.png" alt="Kulturfabrikken">
+          </header>
+          <div class="screen-content detail-content">
+            <h1 id="kultur-title" class="display-title">Kultur-<br>fabrikken</h1>
+            <nav class="quick-links" aria-label="Genveje på Kulturfabrikken-siden">
+              <a href="#kultur-signup" data-scroll-target>Deltag ↓</a>
+              <a href="#kultur-events" data-scroll-target>Events ↓</a>
+              <a href="#kultur-contact" data-scroll-target>Find os ↓</a>
+            </nav>
+            <div class="hero-media detail-hero">
+              <img src="assets/kultur-hero.png" alt="Ung person på skateboard i en skatepark">
+              <span class="media-label">＋ INDSÆT JERES BILLEDE</span>
+            </div>
+            <article class="info-card introduction-card">
+              <h2>Et sted til dine idéer</h2>
+              <p>Et kreativt mødested med musik, billedkunst, workshops, skate og klatring. Mød andre, udvikl dine idéer og bliv en del af lokale fællesskaber.</p>
+              <h3>SKAB / OPLEV / DELTAG</h3>
+              <p>Musik · Billedkunst · Workshops<br>Skate · Klatring</p>
+              <h3>HVEM ER DET FOR?</h3>
+              <p>Børn og unge fra 0–30 år samt deres familier.</p>
+            </article>
+            <div class="gallery-row kultur-gallery" aria-label="Billeder fra Kulturfabrikken">
+              <figure class="media-strip gallery-item">
+                <img src="assets/kultur-gallery-1.png" alt="Kreativt værksted på Kulturfabrikken">
+                <figcaption>＋ FOTO 02</figcaption>
+              </figure>
+              <figure class="media-strip gallery-item">
+                <img src="assets/kultur-gallery-2.png" alt="Aktivitet på Kulturfabrikken">
+                <figcaption>＋ FOTO 03</figcaption>
+              </figure>
+            </div>
+            <article id="kultur-signup" class="info-card" data-section>
+              <h2>Tilmelding</h2>
+              <p>Se tilmelding og eventuel pris under den enkelte aktivitet på hjemmesiden.</p>
+              <p>Kreative aktiviteter og events:<br>Lena Laurentis<br>Telefon: 25 18 06 86</p>
+            </article>
+            <article id="kultur-events" class="info-card" data-section>
+              <h2>Events</h2>
+              <p>Oplev koncerter, kreative workshops og billedkunst. Se det aktuelle program og tilmelding på Kulturfabrikkens hjemmeside.</p>
+            </article>
+            <article id="kultur-contact" class="info-card" data-section>
+              <h2>Kontakt</h2>
+              <p>Gartnervej 5<br>4800 Nykøbing F.</p>
+              <p>Leder: Mette Lima<br>Telefon: 25 18 06 90</p>
+              <p>Events: Lena Laurentis<br>Telefon: 25 18 06 86</p>
+              <p>Skriftlig kontakt: sikker post via hjemmesidens kontaktside.</p>
+              <p>Tider afhænger af aktiviteten. Lukket på helligdage og mellem jul og nytår. Skate- og klatreklubber kan have andre tider.</p>
+            </article>
+            <div class="cta-stack">
+              <a class="dark-cta" href="#kultur-events" data-scroll-target>Find din næste aktivitet ↗</a>
+              <a class="dark-cta" href="#kultur-contact" data-scroll-target>Kontakt Kulturfabrikken ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="festuge" aria-labelledby="festuge-title" hidden>
+          <header class="screen-header">
+            <button class="back-button" type="button" data-back>← Tilbage</button>
+            <img class="screen-logo logo-festuge" src="assets/festuge-logo.png" alt="Nykøbing Festuge">
+          </header>
+          <div class="screen-content detail-content">
+            <h1 id="festuge-title" class="display-title">Nykøbing<br>Festuge</h1>
+            <nav class="quick-links" aria-label="Genveje på festugesiden">
+              <a href="#festuge-dates" data-scroll-target>Datoer ↓</a>
+              <a href="#festuge-program" data-scroll-target>Program ↓</a>
+              <a href="#festuge-lineup" data-scroll-target>Lineup ↓</a>
+            </nav>
+            <div class="hero-media detail-hero festuge-hero">
+              <img src="assets/festuge-hero.png" alt="Publikum til koncert under Nykøbing Festuge">
+              <span class="media-label">＋ INDSÆT JERES BILLEDE</span>
+            </div>
+            <article class="info-card introduction-card">
+              <h2>Den Lille Fede Festuge</h2>
+              <p>Livemusik, underholdning og fællesskab i centrum af Nykøbing Falster. Torvet bliver samlingspunkt for lokale oplevelser og feststemning.</p>
+              <h3>SENEST AFHOLDT</h3>
+              <p>20.–22. august 2026<br>Arrangementet er afholdt.</p>
+              <h3>PLANLÆG DIN DAG</h3>
+              <p>Torvet, 4800 Nykøbing F.<br>Se program og praktisk info på hjemmesiden.</p>
+            </article>
+            <figure class="media-strip poster-strip">
+              <img src="assets/festuge-poster.png" alt="Plakat eller programbillede fra Nykøbing Festuge">
+              <figcaption>＋ PLAKAT / PROGRAMBILLEDE</figcaption>
+            </figure>
+            <article id="festuge-dates" class="info-card" data-section>
+              <h2>Datoer</h2>
+              <p>Senest afholdt: 20.–22. august 2026.</p>
+              <p>Der er ikke fundet en bekræftet dato for 2027 pr. 9. september 2026.</p>
+              <p>[Indsæt næste festuges datoer her]</p>
+            </article>
+            <article id="festuge-program" class="info-card" data-section>
+              <h2>Program &amp; praktisk info</h2>
+              <p>Livemusik og underholdning på Torvet, 4800 Nykøbing F.</p>
+              <p>[Indsæt dagsprogram med tid og scene her]</p>
+              <p>Spørgsmål til medarrangøren Vores Nykøbing: info@voresnykobing.dk</p>
+            </article>
+            <article id="festuge-lineup" class="info-card" data-section>
+              <h2>Lineup</h2>
+              <p>Se den officielle hjemmeside for offentliggjorte kunstnere.</p>
+              <p>[Indsæt kunstner / band]<br>[Indsæt dag, tidspunkt og scene]</p>
+            </article>
+            <div class="cta-stack">
+              <a class="dark-cta" href="#festuge-dates" data-scroll-target>Tjek festugens datoer ↗</a>
+              <a class="dark-cta" href="#festuge-lineup" data-scroll-target>Udforsk program og lineup ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="hallen" aria-labelledby="hallen-title" hidden>
+          <header class="screen-header">
+            <button class="back-button" type="button" data-back>← Tilbage</button>
+            <img class="screen-logo logo-hallen" src="assets/hallen-logo.png" alt="Markedshallen">
+          </header>
+          <div class="screen-content detail-content">
+            <h1 id="hallen-title" class="display-title">Markedshallen</h1>
+            <nav class="quick-links" aria-label="Genveje på Markedshallen-siden">
+              <a href="#hallen-visit" data-scroll-target>Planlæg tur ↓</a>
+              <a href="#hallen-events" data-scroll-target>Events ↓</a>
+              <a href="#hallen-contact" data-scroll-target>Find os ↓</a>
+            </nav>
+            <div class="hero-media detail-hero hallen-hero">
+              <img src="assets/hallen-hero.png" alt="Kreativ aktivitet ved Markedshallen">
+              <span class="media-label">＋ INDSÆT JERES BILLEDE</span>
+            </div>
+            <article class="info-card introduction-card">
+              <h2>Kom forbi. Bliv lidt.</h2>
+              <p>Et fællesskabssted på havnen med kreative værksteder, kunst og lokale initiativer. Deltag i aktiviteter, mød andre eller få hjælp til at sætte dine idéer i gang.</p>
+              <h3>GÅ PÅ OPDAGELSE</h3>
+              <p>UngHavn · Grønt Værksted<br>Repair Café · Kreative værksteder</p>
+              <h3>DIT BESØG</h3>
+              <p>Fejøgade 18, 4800 Nykøbing F.<br>Som udgangspunkt hverdage kl. 10–16.</p>
+            </article>
+            <div class="gallery-row hallen-gallery" aria-label="Billeder fra Markedshallen">
+              <figure class="media-strip gallery-item">
+                <img src="assets/hallen-gallery-1.png" alt="Aktivitet i Markedshallen">
+                <figcaption>＋ FOTO 02</figcaption>
+              </figure>
+              <figure class="media-strip gallery-item">
+                <img src="assets/hallen-gallery-2.png" alt="Kreativt værksted i Markedshallen">
+                <figcaption>＋ FOTO 03</figcaption>
+              </figure>
+            </div>
+            <article id="hallen-visit" class="info-card" data-section>
+              <h2>Planlæg dit besøg</h2>
+              <p>Som udgangspunkt åbent hverdage kl. 10–16. Se aktuelle tider og aktiviteter på hjemmesiden.</p>
+              <p>Spørgsmål om besøg eller egne idéer? Kontakt projektleder Tanja Beckmann Sørensen.</p>
+            </article>
+            <article id="hallen-events" class="info-card" data-section>
+              <h2>Events</h2>
+              <p>Hallen rummer blandt andet UngHavn, Grønt Værksted, Repair Café og kreative værksteder.</p>
+              <p>Se aktuelle aktiviteter og tider på markedshallen.dk.</p>
+            </article>
+            <article id="hallen-contact" class="info-card" data-section>
+              <h2>Kontakt</h2>
+              <p>Fejøgade 18<br>4800 Nykøbing F.</p>
+              <p>Daglig drift:<br>Tanja Beckmann Sørensen<br>Telefon: 25 18 27 11<br>E-mail: tbsj@guldborgsund.dk</p>
+              <p>Foreningen:<br>markedshallen@gmail.com</p>
+              <p>Som udgangspunkt hverdage kl. 10–16 samt ved aktiviteter. Lukkedage omfatter weekender, skoleferier og helligdage; andet kan aftales.</p>
+              <p>Hjemmeside: markedshallen.dk</p>
+            </article>
+            <div class="cta-stack">
+              <a class="dark-cta" href="#hallen-events" data-scroll-target>Find aktiviteter i hallen ↗</a>
+              <a class="dark-cta" href="#hallen-visit" data-scroll-target>Planlæg dit besøg ↗</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-navigation" aria-label="Hovednavigation">
+        <a href="#home" data-view-link="home">Oversigt</a>
+        <a href="#gas" data-view-link="gas">GAS</a>
+        <a href="#kultur" data-view-link="kultur">Kultur</a>
+        <a href="#festuge" data-view-link="festuge">Festuge</a>
+        <a href="#hallen" data-view-link="hallen">Hallen</a>
+      </nav>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

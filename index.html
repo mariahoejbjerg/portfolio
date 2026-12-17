@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Maria Højbjergs portfolio som multimediedesignstuderende.">
+    <title>Portfolio | Maria Højbjerg</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="desktop-nav" aria-label="Hovednavigation">
+    <a href="index.html" aria-current="page">PORTFOLIO</a><a href="projekter.html">PROJEKTER</a><a href="om-mig.html">OM MIG</a><a href="kontakt.html">KONTAKT</a>
+  </nav>
+  <div class="mobile-header">
+    <a class="mobile-brand" href="index.html" aria-current="page">PORTFOLIO</a>
+    <button class="menu-toggle" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobilnavigation" hidden>
+    <button class="menu-close" type="button" aria-label="Luk menu">×</button>
+    <div class="mobile-menu-items"><a href="index.html" aria-current="page">PORTFOLIO</a><a href="projekter.html">PROJEKTER</a><a href="om-mig.html">OM MIG</a><a href="kontakt.html">KONTAKT</a></div>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h1 id="hero-title">PORTFOLIO</h1>
+      <picture class="hero-signature">
+        <source media="(max-width: 767px)" srcset="Dekorativ tekst - navn mobil.svg" width="321" height="115">
+        <img src="Dekorativ tekst - navn.svg" alt="Maria Højbjerg" width="743" height="245">
+      </picture>
+    </div>
+  </section>
+  <section id="projects" class="projects" aria-labelledby="projects-title">
+    <div class="projects-overview">
+    <h2 id="projects-title">MINE PROJEKTER</h2>
+    <p class="projects-hint">Tryk på mappen for at åbne projektet</p>
+    <div class="carousel" aria-label="Projektkarrusel">
+      <div class="carousel-controls">
+        <button type="button" class="carousel-arrow carousel-previous" aria-label="Forrige ringbind"></button>
+        <button type="button" class="carousel-arrow carousel-next" aria-label="Næste ringbind"></button>
+      </div>
+      <div class="carousel-viewport">
+        <div class="carousel-tilt"><div class="carousel-wheel"></div></div>
+      </div>
+      <p class="visually-hidden carousel-status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    </div>
+    <div class="open-project" hidden>
+      <button class="project-back" type="button">TILBAGE TIL PROJEKTER</button>
+      <div class="open-binder-viewport">
+      <div class="open-binder" aria-label="Rococo projektmappe">
+        <div class="binder-page project-page-left">
+          <h3>ROCOCO - WEBSITE</h3><div class="page-title-line"></div>
+          <div class="vibe-description" hidden>
+            <p>Vibe-N er en app, der samler byens kulturtilbud for unge og guider dem videre til de enkelte kulturaktørers hjemmesider.</p>
+            <p>Vi ønskede at skabe et råt, urbant og ungdommeligt udtryk, der afspejler byens kulturliv og inspirerer unge til at udforske deres lokalområde.</p>
+          </div>
+          <div class="vibe-preview vibe-n-preview" hidden>
+            <img src="assets/images/vibe-n-mobile-1.png" alt="Vibe-N: Kulturfabrikkens forside på mobil" loading="lazy">
+            <img src="assets/images/vibe-n-mobile-2.png" alt="Vibe-N: aktiviteter og events på mobil" loading="lazy">
+            <img src="assets/images/vibe-n-mobile-3.png" alt="Vibe-N: kontaktinformation på mobil" loading="lazy">
+          </div>
+          <a class="project-cta vibe-project-cta" href="vibe-n/index.html" target="_blank" rel="noopener" aria-label="Åbn Vibe-N-appen i en ny fane" hidden>ÅBEN VIBE-N APP’EN</a>
+          <div class="vibe-preview homie-preview" hidden>
+            <div class="homie-phone"><img src="assets/images/homie-screen-home.png" alt="Homies hjemskærm" loading="lazy"></div>
+            <div class="homie-phone"><img src="assets/images/homie-screen-calendar.png" alt="Homies kalender" loading="lazy"></div>
+            <div class="homie-phone"><img src="assets/images/homie-screen-tasks.png" alt="Homies oversigt over pligter" loading="lazy"></div>
+          </div>
+          <a class="project-cta homie-project-cta" href="homie/index.html" target="_blank" rel="noopener" aria-label="Åbn Homie-appen i en ny fane" hidden>ÅBEN HOMIE APP’EN</a>
+          <div class="rococo-preview" hidden><div class="rococo-laptop-screen"><img src="assets/images/rococo-preview.png" alt="Forsiden af Rococo Tattoo Studios hjemmeside på en laptop" loading="lazy"></div></div>
+          <a class="project-cta rococo-project-cta" href="rococo/index.html" target="_blank" rel="noopener" aria-label="Åbn Rococo-hjemmesiden i en ny fane" hidden>ÅBEN ROCOCO WEBSITE</a>
+        </div>
+        <div class="open-binder-center" aria-hidden="true">
+          <img src="assets/images/rococo-ring.svg" alt=""><img src="assets/images/rococo-ring.svg" alt=""><img src="assets/images/rococo-ring.svg" alt=""><img src="assets/images/rococo-ring.svg" alt="">
+        </div>
+        <div class="binder-page project-page-right">
+          <div class="page-fields">
+            <div>MÅLGRUPPE<p>Hvem er løsningen lavet til, og hvilket behov skal den dække?</p></div>
+            <div>MIT BIDRAG<p>Hvilke dele af projektet har du selv arbejdet med?</p></div>
+            <div>PROCESSEN<p>Fremhæv de vigtigste valg, metoder eller iterationer.</p></div>
+            <div>HVAD JEG LÆRTE<p>Hvad tog du med dig fra projektet?</p></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="project-pagination" aria-label="Sider i projektmappen">
+        <button type="button" class="project-page-previous" aria-label="Forrige side"></button>
+        <span class="project-page-number" aria-live="polite">1 / 2</span>
+        <button type="button" class="project-page-next" aria-label="Næste side"></button>
+      </div>
+    </div>
+  </section>
+  <section class="word-strip" aria-label="Egenskaber. Fokusér på ordstriben for at sætte den på pause." tabindex="0">
+    <div class="word-strip-track">
+      <ul class="word-strip-list">
+        <li>PASSIONERET</li>
+        <li>KREATIV</li>
+        <li>LEGENDE</li>
+        <li>IDÉRIG</li>
+        <li>LÆRENEM</li>
+        <li>LØSNINGSORIENTERET</li>
+        <li>NYSGERRIG</li>
+        <li>EKSPERIMENTERENDE</li>
+        <li>NYTÆNKENDE</li>
+        <li>ÆSTETISK BEVIDST</li>
+        <li>DETALJEORIENTERET</li>
+        <li>ENGAGERET</li>
+        <li>VEDHOLDENDE</li>
+        <li>AUTENTISK</li>
+        <li>ALSIDIG</li>
+      </ul>
+    </div>
+  </section>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="about-inner">
+      <div class="about-portrait"><img src="assets/images/portrait-maria.png" alt="Portræt af Maria Højbjerg" loading="lazy"></div>
+      <div class="about-copy">
+        <h2 id="about-title">MØD MIG</h2>
+        <p>Jeg er en nysgerrig og kreativ person, der elsker at få nye idéer og føre dem ud i livet.</p>
+        <p>Jeg studerer multimediedesign på Zealand, hvor jeg prøver kræfter med at kombinere min kreativitet med digitale løsninger.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <picture class="contact-transition"><source media="(max-width: 767px)" srcset="assets/images/contact-transition-mobile.svg"><img src="assets/images/contact-transition.svg" alt=""></picture>
+    <div class="contact-inner">
+      <img class="contact-phone" src="assets/images/telephone.png" alt="">
+      <div class="contact-content">
+        <h2 id="contact-title">KONTAKT</h2>
+        <p><span>MAIL:</span> <a href="mailto:Mah075@edu.zealand.dk">Mah075@edu.zealand.dk</a></p>
+        <p><span>TLF:</span> <a href="tel:22624050">22624050</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <img class="footer-transition" src="assets/images/footer-transition.svg" alt="">
+  <div class="footer-inner">
+    <div class="footer-primary">
+      <p class="footer-title">PORTFOLIO - MARIA HØJBJERG</p>
+      <nav class="footer-nav" aria-label="Footernavigation">
+        <a href="index.html">Portfolio</a><a href="projekter.html">Projekter</a><a href="om-mig.html">Om mig</a><a href="kontakt.html">Kontakt</a>
+      </nav>
+      <small>© 2026 Portfolio Maria Højbjerg</small>
+    </div>
+    <div class="footer-contact">
+      <a class="footer-instagram" href="https://www.instagram.com/maria_hojbjerg/" aria-label="Maria Højbjerg på Instagram"><img src="assets/images/footer-instagram.svg" alt=""></a>
+      <p>Tlf: <a href="tel:22624050">22624050</a></p>
+      <p>Mail: <a href="mailto:Mah075@edu.zealand.dk">Mah075@edu.zealand.dk</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

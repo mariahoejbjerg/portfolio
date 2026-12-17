@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#a4b9a3">
+    <meta name="description" content="Homie hjælper bofællesskaber med at holde styr på fælles opgaver, kalender og indkøbsliste.">
+    <title>Homie.dk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+<main class="app-shell">
+    <section id="welcome-screen" aria-labelledby="welcome-title">
+        <header class="welcome-header">
+            <p class="eyebrow">Velkommen til</p>
+            <h1 id="welcome-title">Homie</h1>
+            <p class="tagline">Et godt hjem starter med et godt fællesskab.</p>
+            <h2>Hvordan vil du starte?</h2>
+        </header>
+        <nav class="start-options" aria-label="Vælg hvordan du vil starte">
+            <button class="start-option start-option--create" type="button" data-destination="create">
+                <span class="start-option__title">Opret et bofællesskab</span>
+                <span class="start-option__description">Start jeres nye hjem sammen</span>
+                <span class="start-option__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="start-option start-option--join" type="button" data-destination="join">
+                <span class="start-option__title">Tilslut dig til bofællesskabet</span>
+                <span class="start-option__description">Har du en kode fra din roomie?</span>
+                <span class="start-option__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="start-option start-option--open" type="button" data-destination="home">
+                <span class="start-option__title">Åben bofællesskab</span>
+                <span class="start-option__description">Tjærebyvej 33, 4800 Nyk. F - <span class="start-option__community-name">Lejlighed 4B</span></span>
+                <span class="start-option__arrow" aria-hidden="true">→</span>
+            </button>
+        </nav>
+    </section>
+
+    <section id="create-screen" class="create-screen" aria-labelledby="create-title" hidden>
+        <button class="back-button" type="button" aria-label="Tilbage til onboarding"><span aria-hidden="true">←</span>
+        </button>
+        <header class="create-header">
+            <h1 id="create-title">Opret jeres hjem</h1>
+            <p>Giv jeres bofællesskab en god start.<br>I kan altid ændre oplysningerne senere.</p>
+        </header>
+
+        <form id="create-form" class="create-form">
+            <div class="form-field form-field--name">
+                <label for="community-name">Navn på bofællesskabet</label>
+                <input id="community-name" name="communityName" type="text" placeholder="F.eks. Solsiden"
+                       autocomplete="organization" required>
+                <p class="field-hint">Vælg et navn, som alle roomies kan genkende.</p>
+            </div>
+
+            <div class="form-field form-field--address">
+                <label for="community-address">Adresse</label>
+                <input id="community-address" name="address" type="text" placeholder="By, vejnavn og husnummer"
+                       autocomplete="street-address" required>
+            </div>
+
+            <div class="form-field form-field--email">
+                <label for="community-email">Mail</label>
+                <input id="community-email" name="email" type="email" placeholder="Skriv din mail her"
+                       autocomplete="email" required>
+                <p class="field-hint">Tilføj dine roomies via den kode, der bliver sendt på mail.</p>
+            </div>
+
+            <div class="form-field form-field--roomies">
+                <label for="roomie-count">Hvor mange skal bo sammen?</label>
+                <div class="roomie-counter">
+                    <button class="roomie-counter__decrease" type="button" aria-label="Færre roomies">−</button>
+                    <output id="roomie-count" aria-live="polite">3 roomies</output>
+                    <button class="roomie-counter__increase" type="button" aria-label="Flere roomies">+</button>
+                </div>
+            </div>
+
+            <button class="create-submit" type="submit">Opret <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+
+    <section id="join-screen" class="join-screen" aria-labelledby="join-title" hidden>
+        <button class="back-button" type="button" aria-label="Tilbage til onboarding"><span aria-hidden="true">←</span>
+        </button>
+        <header class="join-header">
+            <h1 id="join-title">Tilslut dig fællesskabet</h1>
+            <p>Bliv en del af dit bofællesskab med<br>en invitationskode fra din roomie.</p>
+        </header>
+
+        <form id="join-form" class="join-form">
+            <div class="form-field form-field--invitation">
+                <label for="invitation-code">Invitationskode</label>
+                <input id="invitation-code" name="invitationCode" type="text"
+                       placeholder="F.eks. HOMIE-48217000" autocomplete="off" required>
+            </div>
+
+            <aside class="invitation-help" aria-labelledby="invitation-help-title">
+                <h2 id="invitation-help-title">Hvor finder jeg min kode?</h2>
+                <p>Bed administratoren om at dele invitationskoden med dig. Din roomie kan også finde koden i rediger
+                    fællesskab i deres egen app.</p>
+            </aside>
+
+            <div class="join-actions">
+                <button class="create-submit join-submit" type="submit">Tilslut bofællesskab <span
+                        aria-hidden="true">→</span></button>
+                <p class="join-note">Har du ikke en kode?&nbsp; Spørg din roomie</p>
+            </div>
+        </form>
+    </section>
+
+    <section id="home-screen" class="home-screen" aria-labelledby="home-title" hidden>
+        <div class="home-content">
+            <header class="home-header">
+                <p class="home-eyebrow">Lejlighed 4B</p>
+                <h1 id="home-title">Hej, Maria!</h1>
+                <p>Et godt fællesskab begynder i hverdagen.</p>
+                <button class="edit-community" type="button" data-destination="edit-community">
+                    Rediger fællesskab <img src="assets/edit-arrow.svg" alt="">
+                </button>
+            </header>
+
+            <article class="home-info-card">
+                <h2><img src="assets/chat-icon.svg" alt="">Godmorgen, roomies!</h2>
+                <p>Husk at skrive gæster i kalenderen,<br>så alle kan være forberedte</p>
+            </article>
+
+            <section class="home-agenda" aria-labelledby="agenda-title">
+                <div class="home-section-heading">
+                    <h2 id="agenda-title">I dag</h2>
+                    <span class="home-date">Torsdag 12. nov.</span>
+                </div>
+                <ul class="agenda-card">
+                    <li>
+                        <img src="assets/timeline-dot-yellow.svg" alt="">
+                        <time datetime="17:00">17.00</time>
+                        <span>Fælles aftensmad</span>
+                    </li>
+                    <li>
+                        <img src="assets/timeline-dot-pink.svg" alt="">
+                        <time datetime="19:30">19.30</time>
+                        <span>Emma får besøg</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="home-tasks" aria-labelledby="tasks-title">
+                <h2 id="tasks-title">Cinderella-listen</h2>
+                <div class="tasks-card" aria-live="polite"></div>
+            </section>
+        </div>
+
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home" aria-current="page"><span class="home-nav-icon"><img
+                    src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img
+                    src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg"
+                                                                                            alt=""></span><span>Pligter</span>
+            </button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img
+                    src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg"
+                                                                                           alt=""></span><span>Hjælp</span>
+            </button>
+        </nav>
+    </section>
+
+    <section id="community-screen" class="community-screen" aria-labelledby="community-title" hidden>
+        <div class="community-content">
+            <button class="back-button community-back" type="button" aria-label="Tilbage til Home"><span
+                    aria-hidden="true">←</span></button>
+            <header class="community-header">
+                <h1 id="community-title">Rediger fællesskab</h1>
+                <p>Her kan I holde styr på, hvem der bor sammen.</p>
+            </header>
+
+            <section class="community-group community-group--name" aria-labelledby="community-name-title">
+                <h2 id="community-name-title">Jeres fællesskab</h2>
+                <div class="community-card community-name-card">
+                    <label class="community-card-label" for="community-name-input">Navn på fællesskab</label>
+                    <div class="community-name-row">
+                        <strong id="community-display-name">Lejlighed 4B</strong>
+                        <button class="community-edit-button" type="button" data-destination="edit-name"
+                                aria-label="Rediger fællesskabets navn">Rediger
+                        </button>
+                    </div>
+                    <form id="community-name-form" class="community-name-form form-field" hidden>
+                        <input id="community-name-input" name="communityName" type="text" value="Lejlighed 4B"
+                               autocomplete="organization" required>
+                        <div class="community-name-actions">
+                            <button class="community-name-cancel" type="button">Annuller</button>
+                            <button class="community-edit-button" type="submit">Gem</button>
+                        </div>
+                    </form>
+                    <p class="community-card-note" aria-live="polite">Ændringer bliver synlige for alle roomies.</p>
+                </div>
+            </section>
+
+            <section class="community-group community-group--admin" aria-labelledby="administrator-title">
+                <h2 id="administrator-title">Administrator</h2>
+                <div class="community-card administrator-card">
+                    <span class="community-avatar community-avatar--maria" aria-hidden="true">M</span>
+                    <div class="community-person-text"><strong>Maria</strong><span>Oprettede fællesskabet</span></div>
+                    <button class="community-edit-button" type="button" data-destination="edit-maria"
+                            aria-label="Rediger Maria">Rediger
+                    </button>
+                </div>
+            </section>
+
+            <section class="community-group community-group--roomies" aria-labelledby="roomies-title">
+                <h2 id="roomies-title">Roomies</h2>
+                <div class="community-card roomies-card">
+                    <div class="community-roomie-row">
+                        <span class="community-avatar community-avatar--emma" aria-hidden="true">E</span>
+                        <div class="community-person-text"><strong>Emma</strong><span>Roomie</span></div>
+                        <button class="community-edit-button" type="button" data-destination="edit-emma"
+                                aria-label="Rediger Emma">Rediger
+                        </button>
+                    </div>
+                    <div class="community-roomie-row">
+                        <span class="community-avatar community-avatar--lucas" aria-hidden="true">L</span>
+                        <div class="community-person-text"><strong>Lucas</strong><span>Roomie</span></div>
+                        <button class="community-edit-button" type="button" data-destination="edit-lucas"
+                                aria-label="Rediger Lucas">Rediger
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="community-code">
+                <p>Roomiekoden : HOMIE-85492300</p>
+                <small>Tilføj nye Roomies med denne kode.</small>
+            </div>
+        </div>
+
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home" aria-current="page"><span class="home-nav-icon"><img
+                    src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img
+                    src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg"
+                                                                                            alt=""></span><span>Pligter</span>
+            </button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img
+                    src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg"
+                                                                                           alt=""></span><span>Hjælp</span>
+            </button>
+        </nav>
+    </section>
+
+    <section id="roomie-screen" class="roomie-screen" aria-labelledby="roomie-title" hidden>
+        <div class="roomie-content">
+            <button class="back-button roomie-back" type="button" aria-label="Tilbage til Rediger fællesskab"><span
+                    aria-hidden="true">←</span></button>
+            <header class="roomie-header">
+                <h1 id="roomie-title">Rediger roomie</h1>
+                <p>Opdater oplysningerne om en af dine roomies.</p>
+            </header>
+
+            <article class="community-card roomie-profile">
+                <span class="community-avatar community-avatar--lucas" aria-hidden="true">L</span>
+                <div class="community-person-text"><strong>Lucas</strong><span>Roomie - Lejlighed 4B</span></div>
+            </article>
+
+            <form id="roomie-form" class="roomie-form">
+                <div class="form-field roomie-field--name">
+                    <label for="roomie-name">Navn</label>
+                    <input id="roomie-name" name="roomieName" type="text" value="Lucas Hansen" autocomplete="name"
+                           required>
+                </div>
+
+                <div class="form-field roomie-field--email">
+                    <label for="roomie-email">Mail</label>
+                    <input id="roomie-email" name="roomieEmail" type="email" placeholder="Indtast e-mail"
+                           autocomplete="email">
+                    <p class="field-hint">Bruges til invitationer og beskeder i fællesskabet.</p>
+                </div>
+
+                <div class="form-field roomie-field--phone">
+                    <label for="roomie-phone">Telefonnummer</label>
+                    <input id="roomie-phone" name="roomiePhone" type="tel" placeholder="Indtast telefonnummer"
+                           autocomplete="tel">
+                    <p class="field-hint">Bruges til invitationer og beskeder i fællesskabet.</p>
+                </div>
+
+                <button class="roomie-delete" type="button">Slet Roomie</button>
+                <button class="roomie-save" type="submit">Gem ændringer <img src="assets/save-arrow.svg" alt="">
+                </button>
+            </form>
+        </div>
+
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home" aria-current="page"><span class="home-nav-icon"><img
+                    src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img
+                    src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg"
+                                                                                            alt=""></span><span>Pligter</span>
+            </button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img
+                    src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg"
+                                                                                           alt=""></span><span>Hjælp</span>
+            </button>
+        </nav>
+    </section>
+
+    <section id="calendar-screen" class="calendar-screen" aria-labelledby="calendar-title" hidden>
+        <div class="calendar-content">
+            <button class="back-button calendar-back" type="button" aria-label="Tilbage til Home"><span
+                    aria-hidden="true">←</span></button>
+            <header class="calendar-header">
+                <h1 id="calendar-title">Kalender</h1>
+                <p>Gæster, fester og alfaler.</p>
+            </header>
+
+            <section class="calendar-overview" aria-labelledby="calendar-month">
+                <div class="calendar-month-row">
+                    <h2 id="calendar-month" aria-live="polite">November 2026</h2>
+                    <div class="calendar-week-controls">
+                        <button type="button" data-week-shift="-1" aria-label="Forrige uge">‹</button>
+                        <button type="button" data-week-shift="1" aria-label="Næste uge">›</button>
+                    </div>
+                </div>
+                <div class="calendar-week" role="group" aria-label="Vælg dag i ugen 9. til 15. november">
+                    <button type="button" data-date="2026-11-09" aria-pressed="false" aria-label="Mandag 9. november"><span>M</span><strong>9</strong></button>
+                    <button type="button" data-date="2026-11-10" aria-pressed="false" aria-label="Tirsdag 10. november"><span>T</span><strong>10</strong></button>
+                    <button type="button" data-date="2026-11-11" aria-pressed="false" aria-label="Onsdag 11. november"><span>O</span><strong>11</strong></button>
+                    <button type="button" data-date="2026-11-12" aria-pressed="true" aria-label="Torsdag 12. november"><span>T</span><strong>12</strong></button>
+                    <button type="button" data-date="2026-11-13" aria-pressed="false" aria-label="Fredag 13. november"><span>F</span><strong>13</strong></button>
+                    <button type="button" data-date="2026-11-14" aria-pressed="false" aria-label="Lørdag 14. november"><span>L</span><strong>14</strong></button>
+                    <button type="button" data-date="2026-11-15" aria-pressed="false" aria-label="Søndag 15. november"><span>S</span><strong>15</strong></button>
+                </div>
+                <div class="calendar-filters" role="group" aria-label="Filtrer aftaler">
+                    <button type="button" data-category="all" aria-pressed="true">Alle</button>
+                    <button type="button" data-category="guests" aria-pressed="false">Gæster</button>
+                    <button type="button" data-category="shared" aria-pressed="false">Fælles</button>
+                    <button type="button" data-category="other" aria-pressed="false">Andet</button>
+                </div>
+            </section>
+
+            <section class="calendar-schedule" aria-labelledby="calendar-selected-day">
+                <h2 id="calendar-selected-day"><time datetime="2026-11-12">Torsdag 12. november</time></h2>
+                <ol class="calendar-events">
+                    <li class="calendar-event" data-date="2026-11-12" data-time="18:00" data-category="guests">
+                        <span class="calendar-event-dot calendar-event-dot--guests" aria-hidden="true"></span>
+                        <article class="calendar-event-card">
+                            <time datetime="2026-11-12T18:00">18.00</time>
+                            <span class="calendar-event-category calendar-event-category--guests">Gæster</span>
+                            <h3>Emma får besøg</h3>
+                            <p>To venner kommer forbi</p>
+                        </article>
+                    </li>
+                    <li class="calendar-event" data-date="2026-11-12" data-time="20:00" data-category="shared">
+                        <span class="calendar-event-dot calendar-event-dot--shared" aria-hidden="true"></span>
+                        <article class="calendar-event-card">
+                            <time datetime="2026-11-12T20:00">20.00</time>
+                            <span class="calendar-event-category calendar-event-category--shared">Fælles</span>
+                            <h3>Roomie-aften 🍕</h3>
+                            <p>Pizza og film i stuen</p>
+                        </article>
+                    </li>
+                </ol>
+                <p class="calendar-empty" hidden>Ingen aftaler for det valgte filter.</p>
+            </section>
+
+            <button class="calendar-edit roomie-delete" type="button" aria-pressed="false">Slet aftale</button>
+            <button class="calendar-add" type="button" data-destination="create-event">
+                <span>+ Tilføj en aftale</span><img src="assets/edit-arrow.svg" alt="">
+            </button>
+        </div>
+
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img
+                    src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar" aria-current="page"><span class="home-nav-icon"><img
+                    src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg"
+                                                                                            alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img
+                    src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg"
+                                                                                           alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+
+    <section id="create-event-screen" class="create-event-screen" aria-labelledby="create-event-title" hidden>
+        <div class="create-event-content">
+            <button class="back-button create-event-back" type="button" aria-label="Tilbage til kalender"><span
+                    aria-hidden="true">←</span></button>
+            <header class="create-event-header">
+                <h1 id="create-event-title">Ny aftale</h1>
+                <p>Hold alle roomies opdateret.</p>
+            </header>
+
+            <form id="event-form" class="event-form">
+                <div class="form-field event-field--title">
+                    <label for="event-title">Hvad skal der ske?</label>
+                    <input id="event-title" name="eventTitle" type="text" placeholder="F.eks. Fælles aftensmad"
+                           required>
+                </div>
+
+                <fieldset class="event-categories">
+                    <legend>Kategori</legend>
+                    <div class="event-category-options">
+                        <label><input type="radio" name="eventCategory" value="shared" checked><span>Fælles</span></label>
+                        <label><input type="radio" name="eventCategory" value="guests"><span>Gæster</span></label>
+                        <label><input type="radio" name="eventCategory" value="other"><span>Andet</span></label>
+                    </div>
+                </fieldset>
+
+                <div class="event-date-time">
+                    <div class="event-date-time-field">
+                        <label id="event-date-label" for="event-date-button">Dato</label>
+                        <div class="event-picker event-date-picker">
+                            <input id="event-date" name="eventDate" type="hidden" value="2026-11-12">
+                            <button id="event-date-button" type="button" aria-labelledby="event-date-label event-date-display" aria-expanded="false" aria-controls="event-date-popup"><span id="event-date-display">12. november 2026</span></button>
+                            <div id="event-date-popup" class="date-popup" role="dialog" aria-label="Vælg dato" hidden>
+                                <div class="date-popup-header">
+                                    <button type="button" data-date-month="-1" aria-label="Forrige måned">‹</button>
+                                    <strong id="date-popup-month" aria-live="polite"></strong>
+                                    <button type="button" data-date-month="1" aria-label="Næste måned">›</button>
+                                </div>
+                                <div class="date-popup-weekdays" aria-hidden="true"><span>Ma</span><span>Ti</span><span>On</span><span>To</span><span>Fr</span><span>Lø</span><span>Sø</span></div>
+                                <div class="date-popup-days" role="group" aria-labelledby="date-popup-month"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-date-time-field">
+                        <label id="event-time-label" for="event-time-button">Tidspunkt</label>
+                        <div class="event-picker event-time-picker">
+                            <input id="event-time" name="eventTime" type="hidden" value="19:00">
+                            <button id="event-time-button" type="button" aria-labelledby="event-time-label event-time-display" aria-expanded="false" aria-controls="event-time-popup"><span id="event-time-display">19.00</span></button>
+                            <div id="event-time-popup" class="time-popup" role="dialog" aria-labelledby="time-popup-title" hidden>
+                                <strong id="time-popup-title">Vælg tidspunkt</strong>
+                                <div class="time-popup-fields">
+                                    <div class="time-wheel-field"><span id="time-hour-label">Timer</span><div id="time-hour" class="time-wheel" role="spinbutton" tabindex="0" aria-labelledby="time-hour-label" aria-valuemin="0" aria-valuemax="23"></div></div>
+                                    <div class="time-wheel-field"><span id="time-minute-label">Minutter</span><div id="time-minute" class="time-wheel" role="spinbutton" tabindex="0" aria-labelledby="time-minute-label" aria-valuemin="0" aria-valuemax="59"></div></div>
+                                </div>
+                                <button class="time-popup-confirm" type="button">Vælg</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-description-field">
+                    <label for="event-description">Beskrivelse (valgfri)</label>
+                    <textarea id="event-description" name="eventDescription"
+                              placeholder="Tilføj en kort besked til dine roomies..."></textarea>
+                </div>
+
+                <label class="event-share">
+                    <span><strong>Del med bofællesskabet</strong><small>Deling kræver en backend.</small></span>
+                    <input id="event-share" name="eventShare" type="checkbox" checked>
+                </label>
+
+                <button class="event-save" type="submit"><span>+ Gem aftale</span><img src="assets/save-arrow.svg"
+                                                                                      alt=""></button>
+            </form>
+        </div>
+
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img
+                    src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar" aria-current="page"><span class="home-nav-icon"><img
+                    src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg"
+                                                                                            alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img
+                    src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg"
+                                                                                           alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="tasks-screen" class="tasks-screen" aria-labelledby="tasks-screen-title" hidden>
+        <div class="tasks-content">
+            <button class="back-button tasks-back" type="button" aria-label="Tilbage til Home"><span aria-hidden="true">←</span></button>
+            <header class="tasks-header"><h1 id="tasks-screen-title">Cinderella-listen</h1><p>Fælles ansvar uden dårlig stemning.</p></header>
+            <section class="tasks-progress" aria-labelledby="tasks-progress-title">
+                <h2 id="tasks-progress-title">Ugens indsats</h2>
+                <p id="tasks-progress-text">1 ud af 3 opgaver klaret</p>
+                <progress id="tasks-progress-bar" value="1" max="3" aria-label="Ugens indsats">1 ud af 3</progress>
+            </section>
+            <div class="tasks-filters" role="group" aria-label="Filtrer opgaver">
+                <button type="button" data-task-filter="all" aria-pressed="true">Alle</button>
+                <button type="button" data-task-filter="mine" aria-pressed="false">Mine</button>
+                <button type="button" data-task-filter="done" aria-pressed="false">Udførte</button>
+            </div>
+            <div class="task-groups">
+                <section class="task-group" aria-labelledby="task-bath-title">
+                    <h2 id="task-bath-title">Bad</h2>
+                    <article class="task-list-card" data-owner="emma" data-initial-done="false">
+                        <input id="task-shower" type="checkbox" aria-label="Marker Afkalk brusenichen som udført">
+                        <div class="task-list-text"><h3>Afkalk brusenichen</h3><p data-task-owner="Emma" data-task-due="Søndag">Emma · Søndag</p></div>
+                        <button type="button" class="task-details" aria-label="Se detaljer for Afkalk brusenichen"><img src="assets/edit-arrow.svg" alt=""></button>
+                    </article>
+                </section>
+                <section class="task-group" aria-labelledby="task-kitchen-title">
+                    <h2 id="task-kitchen-title">Køkken</h2>
+                    <article class="task-list-card" data-owner="lucas" data-deadline="2026-11-12" data-initial-done="false">
+                        <input id="task-trash" type="checkbox" aria-label="Marker Tøm skraldet som udført">
+                        <div class="task-list-text"><h3>Tøm skraldet</h3><p data-task-owner="Lucas" data-task-due="I dag">Lucas · I dag</p></div>
+                        <button type="button" class="task-details" aria-label="Se detaljer for Tøm skraldet"><img src="assets/edit-arrow.svg" alt=""></button>
+                    </article>
+                    <article class="task-list-card" data-owner="maria" data-deadline="2026-11-12" data-initial-done="true">
+                        <input id="task-counter" type="checkbox" checked aria-label="Marker Tør køkkenbord af som udført">
+                        <div class="task-list-text"><h3>Tør køkkenbord af</h3><p data-task-owner="Maria" data-task-due="I dag">Maria · Udført</p></div>
+                        <button type="button" class="task-details" aria-label="Se detaljer for Tør køkkenbord af"><img src="assets/edit-arrow.svg" alt=""></button>
+                    </article>
+                </section>
+            </div>
+            <p class="tasks-empty" hidden>Ingen opgaver i denne visning.</p>
+            <button class="tasks-delete roomie-delete" type="button" aria-pressed="false">Slet opgave</button>
+            <button class="tasks-add" type="button"><span>+ Tilføj opgave</span><img src="assets/save-arrow.svg" alt=""></button>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks" aria-current="page"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="create-task-screen" class="create-task-screen" aria-labelledby="create-task-title" hidden>
+        <div class="create-task-content">
+            <button class="back-button create-task-back" type="button" aria-label="Tilbage til opgavelisten"><span aria-hidden="true">←</span></button>
+            <header class="create-event-header"><h1 id="create-task-title">Ny opgave</h1><p>Gør det nemt at deles om pligterne.</p></header>
+            <form id="task-form">
+                <div class="form-field task-form-title"><label for="task-name">Hvad skal der gøres?</label><input id="task-name" name="taskName" type="text" placeholder="F.eks. Støvsug stugen" required></div>
+                <fieldset class="event-categories task-form-area"><legend>Område</legend>
+                    <div class="event-category-options">
+                        <label><input type="radio" name="taskArea" value="kitchen" checked><span>Køkken</span></label>
+                        <label><input type="radio" name="taskArea" value="bath"><span>Bad</span></label>
+                        <label><input type="radio" name="taskArea" value="other"><span>Andet</span></label>
+                    </div>
+                </fieldset>
+                <div class="form-field task-form-owner"><label for="task-owner">Hvem har opgaven?</label><input id="task-owner" name="taskOwner" type="text" placeholder="Vælg en roomie" required><p class="field-hint">Skriv navnet på den roomie, der skal udføre opgaven.</p></div>
+                <div class="form-field task-form-deadline"><label id="task-deadline-label" for="task-deadline-button">Deadline</label><input id="task-deadline" name="taskDeadline" type="hidden" hidden><div class="event-date-picker task-date-picker"><button id="task-deadline-button" type="button" aria-labelledby="task-deadline-label task-deadline-display" aria-expanded="false" aria-controls="event-date-popup"><span id="task-deadline-display">Vælg en dato</span></button></div></div>
+                <label class="event-share task-repeat"><span><strong>Gentag opgaven</strong><small>Hver uge</small></span><input name="taskRepeatWeekly" type="checkbox" checked></label>
+                <label class="event-share task-repeat task-repeat--monthly"><span><strong>Gentag opgaven</strong><small>Hver måned</small></span><input name="taskRepeatMonthly" type="checkbox"></label>
+                <button class="event-save" type="submit"><span>+ Opret opgave</span><img src="assets/save-arrow.svg" alt=""></button>
+            </form>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks" aria-current="page"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="task-detail-screen" class="task-detail-screen" aria-labelledby="task-detail-title" hidden>
+        <div class="task-detail-content">
+            <button class="back-button task-detail-back" type="button" aria-label="Tilbage til opgavelisten"><span aria-hidden="true">←</span></button>
+            <header class="task-detail-header"><h1 id="task-detail-title">Afkalk brusenichen</h1><p>Et rent bad er et fælles ansvar.</p></header>
+            <section class="task-detail-owner" aria-labelledby="task-detail-owner-title">
+                <h2 id="task-detail-owner-title">Ansvarlig</h2>
+                <div class="community-card task-detail-owner-card">
+                    <span class="community-avatar community-avatar--emma" aria-hidden="true">E</span>
+                    <div class="community-person-text"><strong id="task-detail-person">Emma</strong><span id="task-detail-due">Søndag</span></div>
+                </div>
+            </section>
+            <section class="task-detail-steps" aria-labelledby="task-detail-steps-title">
+                <h2 id="task-detail-steps-title">Sådan gør du</h2>
+                <ol class="community-card task-detail-steps-card">
+                    <li>Spray afkalker på fliserne</li><li>Lad det virke som anvist</li><li>Skyl grundigt og tør efter</li>
+                </ol>
+            </section>
+            <button class="task-detail-video" type="button"><span><strong>Se video: Afkalk badet</strong><small>voksen-ish videobog</small></span><img src="assets/save-arrow.svg" alt=""></button>
+            <button class="task-detail-complete event-save" type="button"><span>Markér som udført</span><img src="assets/save-arrow.svg" alt=""></button>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks" aria-current="page"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="shopping-screen" class="shopping-screen" aria-labelledby="shopping-title" hidden>
+        <div class="shopping-content">
+            <button class="back-button shopping-back" type="button" aria-label="Tilbage til Home"><span aria-hidden="true">←</span></button>
+            <header class="shopping-header"><h1 id="shopping-title">Indkøbsliste</h1><p>Det vi mangler – samlet ét sted.</p></header>
+            <section class="shopping-overview" aria-labelledby="shopping-overview-title"><h2 id="shopping-overview-title">Overblik</h2><p id="shopping-count" aria-live="polite">3 varer mangler · 2 købt</p></section>
+            <section class="shopping-group" aria-labelledby="shopping-needed-title"><h2 id="shopping-needed-title">Mangler</h2><ul id="shopping-needed" class="shopping-items"></ul><p id="shopping-needed-empty" class="shopping-empty" hidden>Ingen varer mangler.</p></section>
+            <section class="shopping-group" aria-labelledby="shopping-bought-title"><h2 id="shopping-bought-title">Købt denne måned</h2><ul id="shopping-bought" class="shopping-items"></ul><p id="shopping-bought-empty" class="shopping-empty" hidden>Ingen købte varer.</p></section>
+            <button class="shopping-delete roomie-delete" type="button" aria-pressed="false">Slet vare</button>
+            <button class="shopping-add event-save" type="button"><span>+ Tilføj en vare</span><img src="assets/save-arrow.svg" alt=""></button>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping" aria-current="page"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="create-shopping-screen" class="create-shopping-screen" aria-labelledby="create-shopping-title" hidden>
+        <div class="create-shopping-content">
+            <button class="back-button create-shopping-back" type="button" aria-label="Tilbage til indkøbslisten"><span aria-hidden="true">←</span></button>
+            <header class="create-event-header"><h1 id="create-shopping-title">Ny vare</h1><p>Hvad mangler der i fællesskabet.</p></header>
+            <form id="shopping-form" class="create-shopping-form">
+                <div class="form-field shopping-form-name"><label for="shopping-item-name">Tilføj ny vare</label><input id="shopping-item-name" name="itemName" type="text" placeholder="F.eks. Mælk, køkkenrulle..." required></div>
+                <div class="form-field shopping-form-price"><label for="shopping-item-price">Hvad koster varen?</label><input id="shopping-item-price" name="itemPrice" type="text" inputmode="decimal" placeholder="F.eks. 25kr." required></div>
+                <div class="form-field shopping-form-person"><label for="shopping-item-person">Hvem tilføjer varen?</label><input id="shopping-item-person" name="itemPerson" type="text" placeholder="Vælg en roomie" required><p class="field-hint">Skriv navnet på den roomie, der tilføjer varen til indkøbslisten.</p></div>
+                <button class="event-save" type="submit"><span>+ Tilføj vare</span><img src="assets/save-arrow.svg" alt=""></button>
+            </form>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping" aria-current="page"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="guides-screen" class="guides-screen" aria-labelledby="guides-title" hidden>
+        <div class="guides-content">
+            <button class="back-button guides-back" type="button" aria-label="Tilbage til Home"><span aria-hidden="true">←</span></button>
+            <header class="guides-header"><h1 id="guides-title">Voksen-ish videobog</h1><p>Små videoer til store voksen-spørgsmål.</p></header>
+            <button class="guides-chat event-save" type="button"><span>Din personlige HOMIE</span><img src="assets/save-arrow.svg" alt=""></button>
+            <div class="guides-search"><img src="assets/guide-search.svg" alt=""><label class="visually-hidden" for="guides-search-input">Søg efter en video-guide</label><input id="guides-search-input" type="search" placeholder="Søg efter en video-guide..."></div>
+            <div class="guides-list">
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--green"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>Afkalk badet</strong><small>VIDEO · 01:12</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--pink"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>5 gode råd til at handle</strong><small>VIDEO · 02:13</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--yellow"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>Gode tips til opvaskeren</strong><small>VIDEO · 01:57</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--blue"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>Korrekt skraldesortering</strong><small>VIDEO · 02:30</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--green"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>Hjælp til at vaske tøj</strong><small>VIDEO · 03:20</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--pink"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>Sådan rengør du ovnen</strong><small>VIDEO · 02:40</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+                <button class="guide-card" type="button"><span class="guide-thumbnail guide-thumbnail--yellow"><span class="guide-play"><img src="assets/guide-play-circle.svg" alt=""><img src="assets/guide-play.svg" alt=""></span></span><span class="guide-text"><strong>3 råd til god kommunikation</strong><small>VIDEO · 03:00</small></span><img class="guide-arrow" src="assets/guide-arrow.svg" alt=""></button>
+            </div>
+            <p class="guides-empty" hidden>Ingen guider matcher din søgning.</p>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help" aria-current="page"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="chat-screen" class="chat-screen" aria-labelledby="chat-title" hidden>
+        <div class="chat-content">
+            <button class="back-button chat-back" type="button" aria-label="Tilbage til videoguides"><span aria-hidden="true">←</span></button>
+            <header class="chat-header"><h1 id="chat-title">Din personlige homie</h1><p>Spørg om gode råd, rengøring, indkøb mm.</p></header>
+            <section class="chat-intro" aria-labelledby="chat-intro-title">
+                <h2 id="chat-intro-title">Hvad fylder hos jer?</h2>
+                <p>Er det rengøringen der driller eller en svær samtale med dine roomies, så kan jeg hjælpe.</p>
+            </section>
+            <section class="chat-topics" aria-labelledby="chat-topics-title">
+                <h2 id="chat-topics-title">HVAD VIL DU TALE OM?</h2>
+                <div class="chat-topic chat-topic--yellow">Rengøring og pligter</div>
+                <div class="chat-topic chat-topic--pink">Økonomi og fællesudgifter</div>
+                <div class="chat-topic chat-topic--green">Grænser og privatliv</div>
+            </section>
+            <button class="chat-topic chat-topic--blue chat-history-link" type="button">Tidligere samtaler<img src="assets/guide-arrow.svg" alt=""></button>
+            <form class="chat-message-form">
+                <label class="visually-hidden" for="chat-message">Skriv en besked</label>
+                <input id="chat-message" placeholder="Skriv en besked..." required>
+                <button type="submit" aria-label="Send besked"><img src="assets/guide-arrow.svg" alt=""></button>
+            </form>
+            <p class="chat-feedback" role="status" hidden></p>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help" aria-current="page"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="active-chat-screen" class="chat-screen" aria-labelledby="active-chat-title" hidden>
+        <div class="chat-content active-chat-content">
+            <button class="back-button active-chat-back" type="button" aria-label="Tilbage til chatforsiden"><span aria-hidden="true">←</span></button>
+            <header class="chat-header"><h1 id="active-chat-title">HOMIE</h1><p>Din personlige hjælper</p></header>
+            <p class="active-chat-day">I DAG</p>
+            <div class="active-chat-messages" aria-live="polite">
+                <article class="active-chat-bubble active-chat-bubble--user"><strong>DIG</strong><p>Hvordan fortæller jeg min roomie, at jeg gerne vil have en bedre fordeling af rengøringen?</p></article>
+                <article class="active-chat-bubble active-chat-bubble--homie"><strong>✦ HOMIE</strong><p>Det kan være svært at tage op, men det hjælper at være konkret og venlig.</p><p>Prøv fx at sige:<br>“Jeg vil gerne have, at vi fordeler rengøringen lidt mere ligeligt. Kan vi lave en plan sammen?”</p></article>
+            </div>
+            <p class="active-chat-feedback" role="status">AI-chatten er ikke tilsluttet endnu.</p>
+            <form class="chat-message-form active-chat-form">
+                <label class="visually-hidden" for="active-chat-message">Skriv ny besked</label>
+                <input id="active-chat-message" placeholder="Skriv ny besked..." required>
+                <button type="submit" aria-label="Send besked">➜</button>
+            </form>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help" aria-current="page"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="history-screen" class="history-screen" aria-labelledby="history-title" hidden>
+        <div class="history-content">
+            <button class="back-button history-back" type="button" aria-label="Tilbage til chatforsiden"><span aria-hidden="true">←</span></button>
+            <header class="guides-header"><h1 id="history-title">Tidligere samtaler</h1><p>Find svar og fortsæt chat’en med din Homie.</p></header>
+            <div class="guides-search history-search"><img src="assets/guide-search.svg" alt=""><label class="visually-hidden" for="history-search">Søg i samtaler</label><input id="history-search" type="search" placeholder="Søg efter en guide..."></div>
+            <h2 class="history-heading">DINE SAMTALER</h2>
+            <div class="history-list">
+                <button class="history-card" type="button"><span><strong>Rengøringsplan med roomies</strong><small>Hvordan laver vi en fair fordeling?</small><small>I dag</small></span><img src="assets/guide-arrow.svg" alt=""></button>
+                <button class="history-card" type="button"><span><strong>Billig indkøbsliste til ugen</strong><small>Forslag til fælles indkøb</small><small>I går</small></span><img src="assets/guide-arrow.svg" alt=""></button>
+                <button class="history-card" type="button"><span><strong>Fællesudgifter og budget</strong><small>Sådan deler I regninger og udgifter</small><small>12. nov.</small></span><img src="assets/guide-arrow.svg" alt=""></button>
+                <button class="history-card" type="button"><span><strong>Billig indkøbsliste til ugen</strong><small>Forslag til fælles indkøb</small><small>7. nov.</small></span><img src="assets/guide-arrow.svg" alt=""></button>
+
+            </div>
+            <p class="history-empty" hidden>Ingen samtaler matcher din søgning.</p>
+            <p class="history-note">Tryk på en samtale for at læse den igen.</p>
+            <p class="history-feedback" role="status" hidden></p>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help" aria-current="page"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+    <section id="video-player-screen" class="video-player-screen" aria-labelledby="video-player-title" hidden>
+        <div class="video-player-content">
+            <button class="back-button video-player-back" type="button" aria-label="Tilbage til videoguides"><span aria-hidden="true">←</span></button>
+            <header class="video-player-header"><h1 id="video-player-title">Afkalk badet</h1><p>En nem guide til en ren bruseniche.</p></header>
+            <div class="video-player-preview">
+                <iframe class="video-player-embed" title="Video: Afkalk badet" src="https://www.youtube-nocookie.com/embed/iljap7FzooI?autoplay=0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <section class="video-supplies" aria-labelledby="video-supplies-title">
+                <h2 id="video-supplies-title">Dette skal du bruge</h2>
+                <ul>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Kalkfjerner eller eddike</li>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Svamp eller blød børste</li>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Vand og en tør klud</li>
+                </ul>
+            </section>
+            <section class="video-supplies video-advice" aria-labelledby="video-advice-title" hidden>
+                <h2 id="video-advice-title">De 5 råd</h2>
+                <ul>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Tjek køleskabet og lav indkøbsliste hjemmefra.</li>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Spis inden du tager ud og handler.</li>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Gå efter tilbudene, det kan godt betale sig.</li>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Har du fryser, så gå efter de gule priser.</li>
+                    <li><span class="video-supply-dot" aria-hidden="true"></span>Køb stort ind ad gangen.</li>
+                </ul>
+            </section>
+            <section class="task-detail-steps video-player-steps" aria-labelledby="video-steps-title">
+                <h2 id="video-steps-title">Sådan gør du</h2>
+                <ol class="community-card task-detail-steps-card"><li>Spray afkalker på fliserne</li><li>Lad det virke som anvist</li><li>Skyl grundigt og tør efter</li></ol>
+            </section>
+        </div>
+        <nav class="home-nav" aria-label="Hovednavigation">
+            <button type="button" data-destination="home"><span class="home-nav-icon"><img src="assets/home-icon.svg" alt=""></span><span>Hjem</span></button>
+            <button type="button" data-destination="calendar"><span class="home-nav-icon"><img src="assets/calendar-icon.svg" alt=""></span><span>Kalender</span></button>
+            <button type="button" data-destination="tasks"><span class="home-nav-icon"><img src="assets/tasks-icon.svg" alt=""></span><span>Pligter</span></button>
+            <button type="button" data-destination="shopping"><span class="home-nav-icon"><img src="assets/shopping-icon.svg" alt=""></span><span>Indkøb</span></button>
+            <button type="button" data-destination="help" aria-current="page"><span class="home-nav-icon"><img src="assets/help-icon.svg" alt=""></span><span>Hjælp</span></button>
+        </nav>
+    </section>
+</main>
+</body>
+</html>
